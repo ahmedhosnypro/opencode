@@ -39,6 +39,7 @@ const mixHash = (h: Uint8Array, data: Uint8Array): Uint8Array => wgHash(new Uint
 export class WgDevice {
   private session: WgSession | undefined
   private pending: ((response: Uint8Array) => void) | undefined
+  private packetHandler: (packet: Uint8Array) => void
   private rekeying = false
   private timer: ReturnType<typeof setInterval> | undefined
 
@@ -46,7 +47,9 @@ export class WgDevice {
     private readonly opts: DeviceOpts,
     private readonly socket: UdpLike,
     private readonly endpoint: { host: string; port: number },
-  ) {}
+  ) {
+    this.packetHandler = opts.onPacket
+  }
 
   static async open(opts: DeviceOpts): Promise<WgDevice> {
     let instance: WgDevice | undefined
@@ -156,7 +159,7 @@ export class WgDevice {
       sendKey: keys.sendKey,
       recvKey: keys.recvKey,
       keepaliveMs: peer.keepalive ? peer.keepalive * 1000 : undefined,
-      onPacket: this.opts.onPacket,
+      onPacket: (packet) => this.packetHandler(packet),
       onRekey: () => void this.rehandshake(),
     })
   }
@@ -182,6 +185,14 @@ export class WgDevice {
 
   get ready(): boolean {
     return this.session !== undefined && !this.session.expired
+  }
+
+  setPacketHandler(handler: (packet: Uint8Array) => void): void {
+    this.packetHandler = handler
+  }
+
+  dnsServer(): string {
+    return this.opts.config.dns[0] ?? "10.2.0.1"
   }
 
   tick(): void {
