@@ -4,6 +4,16 @@ import { WgSession, REPLAY_WINDOW } from "../../src/wireguard/transport.js"
 const key32 = (n: number) => new Uint8Array(32).fill(n)
 const packet = (n: number) => new Uint8Array([0x45, 0, 0, 20, 0, 0, 0, 0, 64, 17, 0, 0, 10, 2, 0, 2, 10, 2, 0, n])
 const toBytesEqual = (a: Uint8Array, b: Uint8Array) => Buffer.from(a).equals(Buffer.from(b))
+// Type-4 header addressed to b (localIndex 2) with garbage that fails AEAD.
+const forge = (counter: number, garbage: Uint8Array) => {
+  const d = new Uint8Array(16 + garbage.length)
+  const view = new DataView(d.buffer)
+  d[0] = 4
+  view.setUint32(4, 2, true)
+  view.setBigUint64(8, BigInt(counter), true)
+  d.set(garbage, 16)
+  return d
+}
 
 function pair() {
   const wire: { aToB: Uint8Array[]; bToA: Uint8Array[] } = { aToB: [], bToA: [] }
@@ -67,6 +77,25 @@ describe("WgSession", () => {
     const delivered = receivedByB.length
     b.handleDatagram(wire.aToB[0]) // counter 0, far behind
     expect(receivedByB.length).toBe(delivered)
+  })
+
+  test("forged huge-counter datagram that fails to decrypt does not advance the window", () => {
+    const { a, b, wire, receivedByB } = pair()
+    b.handleDatagram(forge(2 ** 62, new Uint8Array(36).fill(0x99)))
+    expect(receivedByB.length).toBe(0)
+    a.send(packet(1))
+    b.handleDatagram(wire.aToB[0])
+    expect(receivedByB.length).toBe(1)
+    expect(toBytesEqual(receivedByB[0], packet(1))).toBe(true)
+  })
+
+  test("forged datagram with a fresh counter does not burn it", () => {
+    const { a, b, wire, receivedByB } = pair()
+    b.handleDatagram(forge(0, new Uint8Array(36).fill(0x99))) // counter 0, which a's first send uses
+    expect(receivedByB.length).toBe(0)
+    a.send(packet(1))
+    b.handleDatagram(wire.aToB[0])
+    expect(receivedByB.length).toBe(1)
   })
 
   test("keepalive fires after keepaliveMs of silence", () => {
