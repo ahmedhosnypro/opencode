@@ -43,6 +43,7 @@ import { foreignConnectionKeys } from "./model/inherit.js"
 import { Provider } from "./provider.js"
 import { State } from "./state.js"
 import { stringify } from "./tool/runtime.js"
+import { WireGuard } from "./wireguard/runtime.js"
 
 type SDK = any
 type UserContent = Extract<LanguageModelV3Message, { role: "user" }>["content"]
@@ -119,7 +120,9 @@ function prepareOptions(
       }
     }
     const target = settings.apiKey === IDENTITY_KEY ? identityBearer(input, opts, bearer?.()) : { input, init: opts }
-    return (callFetch.getStore() ?? outbound)(target.input, target.init)
+    const store = callFetch.getStore() ?? outbound
+    if (!WireGuard.targets(model.providerID)) return store(target.input, target.init)
+    return WireGuard.withTunnel(model.providerID, () => store(target.input, target.init))
   }
 
   return options
@@ -160,6 +163,7 @@ export const locationLayer = Layer.effect(
   Service,
   Effect.gen(function* () {
     const outbound = yield* FetchHttpClient.Fetch
+    WireGuard.installGlobalFetch()
     let sdkHooks: ((event: SDKEvent) => Effect.Effect<void> | void)[] = []
     let languageHooks: ((event: LanguageEvent) => Effect.Effect<void> | void)[] = []
     const languages = new Map<string, LanguageEntry>()
