@@ -52,10 +52,12 @@ describe("tai64n", () => {
 
 describe("wgNonce", () => {
   test("4 zero bytes then u64 LE counter", () => {
-    const n = wgNonce(0x0102030405060708)
+    // 0x01020304050607 is within Number.MAX_SAFE_INTEGER; larger literals
+    // lose precision before BigInt() sees them.
+    const n = wgNonce(0x01020304050607)
     expect(n.length).toBe(12)
     expect(n.subarray(0, 4).every((b) => b === 0)).toBe(true)
-    expect(toHex(n.subarray(4))).toBe("0807060504030201")
+    expect(toHex(n.subarray(4))).toBe("0706050403020100")
   })
 })
 
