@@ -350,6 +350,25 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       description: "List all available models",
       globalFlags: ServerFlags,
     }),
+    Spec.make("wireguard", {
+      description: "WireGuard tunnel utilities",
+      globalFlags: ServerFlags,
+      commands: [
+        Spec.make("generate", {
+          description: "Write one .conf per bundled free server using the device key from an existing config",
+          params: {
+            from: Flag.String("from").pipe(
+              Flag.withDescription("Path to an existing .conf carrying the device private key"),
+              Flag.optional,
+            ),
+            dir: Flag.String("dir").pipe(
+              Flag.withDescription("Output directory (default ~/.config/opencode/wireguard)"),
+              Flag.optional,
+            ),
+          },
+        }),
+      ],
+    }),
     Spec.make("stats", {
       description: "Show shareable usage statistics",
       globalFlags: ServerFlags,
