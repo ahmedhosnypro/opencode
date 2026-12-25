@@ -13,6 +13,7 @@ import { ConfigMedia } from "@opencode/schema/config/media"
 import { ConfigModel } from "@opencode/schema/config/model"
 import { ConfigIdentity } from "@opencode/schema/config/identity"
 import { ConfigMCP } from "@opencode/schema/config/mcp"
+import { ConfigWireguard } from "@opencode/schema/config/wireguard"
 import { ConfigPlugin } from "@opencode/schema/config/plugin"
 import { ConfigPolicy } from "@opencode/schema/config/policy"
 import { ConfigProvider } from "@opencode/schema/config/provider"
@@ -214,6 +215,7 @@ export function normalize(input: unknown): Result {
   normalizeSkills(input, encoded, diagnostics)
   normalizeMcp(input, encoded, diagnostics)
   normalizeCompaction(input, encoded, diagnostics)
+  normalizeWireguard(input, encoded, diagnostics)
   normalizePolicies(input, encoded, diagnostics)
   normalizeExperimental(input, encoded, diagnostics)
   normalizeWatcher(input, encoded, diagnostics)
@@ -444,6 +446,30 @@ function normalizeCompaction(
   const buffer = prefer(legacyBuffer, nativeBuffer, ["compaction", "buffer"], diagnostics)
   if (buffer !== undefined) result.buffer = buffer
   if (Object.keys(result).length || !Object.keys(input.compaction).length) encoded.compaction = result
+}
+
+function normalizeWireguard(
+  input: Record<string, unknown>,
+  encoded: Record<string, unknown>,
+  diagnostics: Diagnostic[],
+) {
+  if (!own(input, "wireguard")) return
+  if (!isRecord(input.wireguard)) {
+    invalid(["wireguard"], diagnostics)
+    return
+  }
+  const result: Record<string, unknown> = {}
+  for (const key of ["enabled", "configDir", "providerId"] as const) {
+    if (!own(input.wireguard, key)) continue
+    const value = decodeEncoded(
+      ConfigWireguard.Info.fields[key],
+      input.wireguard[key],
+      ["wireguard", key],
+      diagnostics,
+    )
+    if (value !== undefined) result[key] = value
+  }
+  encoded.wireguard = result
 }
 
 // V1 provider lists and `experimental.policies` stay supported and merge into
