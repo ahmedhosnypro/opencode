@@ -53,5 +53,10 @@ export function parseIpv4(packet: Uint8Array): { src: string; dst: string; proto
   const protocol = packet[9]
   const src = bytesToIpv4(packet.subarray(12, 16))
   const dst = bytesToIpv4(packet.subarray(16, 20))
-  return { src, dst, protocol, payload: packet.subarray(ihl) }
+  // WireGuard peers pad decrypted packets to a 16-byte multiple; the IP
+  // total-length field is the only trustworthy payload boundary.
+  const view = new DataView(packet.buffer, packet.byteOffset, packet.byteLength)
+  const totalLength = view.getUint16(2)
+  const end = totalLength >= ihl && totalLength <= packet.length ? totalLength : packet.length
+  return { src, dst, protocol, payload: packet.subarray(ihl, end) }
 }

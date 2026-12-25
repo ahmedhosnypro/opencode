@@ -38,3 +38,22 @@ describe("ipv4 round-trip", () => {
     expect(bytesToIpv4(ipv4ToBytes("10.2.0.2"))).toBe("10.2.0.2")
   })
 })
+
+describe("parseIpv4 padding truncation", () => {
+  test("truncates payload to the IP total-length field (WireGuard zero padding)", () => {
+    const payload = new TextEncoder().encode("HTTP/1.1 404 Not Found")
+    const packet = buildIpv4("10.2.0.1", "10.2.0.2", PROTO_TCP, payload)
+    const padded = new Uint8Array(packet.length + 10) // peer pads to 16-byte multiple
+    padded.set(packet)
+    const parsed = parseIpv4(padded)
+    expect(new TextDecoder().decode(parsed.payload)).toBe("HTTP/1.1 404 Not Found")
+  })
+  test("falls back to wire length when total-length is out of range", () => {
+    const payload = new TextEncoder().encode("hello")
+    const packet = buildIpv4("10.2.0.1", "10.2.0.2", PROTO_TCP, payload)
+    const view = new DataView(packet.buffer)
+    view.setUint16(2, 0) // bogus total length
+    const parsed = parseIpv4(packet)
+    expect(new TextDecoder().decode(parsed.payload)).toBe("hello")
+  })
+})
