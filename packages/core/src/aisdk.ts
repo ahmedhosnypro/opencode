@@ -310,11 +310,28 @@ function modelFromLanguage(info: RuntimeInfo, entry: LanguageEntry) {
       const options = await Promise.try(() => callOptions(request, entry.packageName, modelID, optionKey)).catch(
         invalid,
       )
-      const result = await Promise.try(() =>
-        callFetch.run(context.fetch, () => entry.language.doStream(options)),
-      ).catch(failure)
+      const attempt = () =>
+        Promise.try(() => callFetch.run(context.fetch, () => entry.language.doStream(options))).catch(failure)
+      const result = await retryOnFreeLimit(providerID, attempt)
       const state: StreamState = { toolNames: {}, open: {} }
-      for await (const part of result.stream) yield* streamPartEvents(state, part)
+      let emitted = 0
+      try {
+        for await (const part of result.stream) {
+          const events = streamPartEvents(state, part)
+          emitted += events.length
+          yield* events
+        }
+      } catch (error) {
+        // Mid-stream refusals retry only when nothing was emitted yet, so a
+        // partial answer is never duplicated.
+        if (emitted === 0 && WireGuard.targets(providerID) && (await isFreeLimitRefusal(error))) {
+          await WireGuard.rotate()
+          const retry = await attempt()
+          for await (const part of retry.stream) yield* streamPartEvents(state, part)
+          return
+        }
+        throw error
+      }
     },
   }).with({
     baseURL: "https://ai-sdk.local",
@@ -352,6 +369,33 @@ export function requestFetch(settings: Provider.Settings): typeof globalThis.fet
     (input: Parameters<typeof fetch>[0], init?: BunFetchRequestInit) => custom(input, { ...init, timeout: false }),
     { preconnect: custom.preconnect },
   )
+}
+
+// A free-limit refusal arrives as an HTTP 402/429 Response (classified as
+// QuotaExceeded higher up) whose body names FreeUsageLimitError, or as an
+// AIError already carrying that reason.
+async function isFreeLimitRefusal(error: unknown): Promise<boolean> {
+  if (error instanceof Response) {
+    try {
+      return (await error.clone().text()).includes("FreeUsageLimitError")
+    } catch {
+      return false
+    }
+  }
+  if (error instanceof AIError && error.reason._tag === "QuotaExceeded") {
+    return error.reason.body?.includes("FreeUsageLimitError") === true
+  }
+  return false
+}
+
+export async function retryOnFreeLimit<T>(providerId: string, attempt: () => Promise<T>): Promise<T> {
+  try {
+    return await attempt()
+  } catch (error) {
+    if (!WireGuard.targets(providerId) || !(await isFreeLimitRefusal(error))) throw error
+    await WireGuard.rotate()
+    return attempt()
+  }
 }
 
 // The AI SDK reports a failed response as an `APICallError`; the package classifies the response it describes. A
