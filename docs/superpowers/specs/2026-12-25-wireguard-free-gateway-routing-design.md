@@ -66,7 +66,7 @@ After each tunnel start, an HTTPS probe (`https://ipwho.is/`, fallback `https://
 
 ## OpenCode integration
 
-- Hook point: `prepareOptions` in `packages/core/src/aisdk.ts` already wraps every SDK request's fetch. When the model's provider is the free gateway and WireGuard mode is on, the fetch is wrapped with the tunnel's HTTP proxy.
+- Hook point: `prepareOptions` in `packages/core/src/aisdk.ts` already wraps every SDK request's fetch. When the model's provider matches the WireGuard target provider and WireGuard mode is on, the fetch is wrapped with the tunnel's HTTP proxy. The target provider is identified by provider ID in the `wireguard` config section (default: opencode's built-in free gateway provider ID, pinned to its exact value during implementation from the provider registry).
 - Limit detection: in the response/error classification path where opencode already recognizes provider errors — the `provider.free-limit` marker. Detection triggers the rotate-and-retry flow above.
 - Fail-closed: with WireGuard enabled for the free gateway, a tunnel that cannot start or verify fails the request with a clear error. It never silently falls back to direct egress. Disabling the feature returns to plain direct egress.
 
@@ -74,14 +74,14 @@ After each tunnel start, an HTTPS probe (`https://ipwho.is/`, fallback `https://
 
 - Tunnel configs: `~/.config/opencode/wireguard/*.conf` (wg-quick format).
 - `opencode.json`: minimal `wireguard` section — `{ "enabled": true }` plus an optional config-dir override; everything else defaults.
-- Generator: `opencode wireguard generate` — reads a bundled `free-servers.json` (extracted from the IronRouter `protonvpn-configs` branch: 118 Tier-0 servers with entry IPs + X25519 public keys; WG ports from the branch's `clientconfig.json`), takes the device private key from an existing `.conf` (`--from <file>`), and writes one `.conf` per free server. Free servers only; works offline.
+- Generator: `opencode wireguard generate` — reads a bundled `free-servers.json` at `packages/core/src/wireguard/free-servers.json` (extracted from the IronRouter `protonvpn-configs` branch: 118 Tier-0 servers with entry IPs + X25519 public keys; WG ports from the branch's `clientconfig.json`, default 51820 with the config's port list as fallback), takes the device private key from an existing `.conf` (`--from <file>`), and writes one `.conf` per free server. Free servers only; works offline.
 
 ## Daily ledger
 
 `~/.config/opencode/wireguard/ledger.json`:
 
 ```json
-{ "day": "2026-12-25", "blocks": { "203.0.113.7/32": { "server": "nl-free-01", "at": "..." } } }
+{ "day": "2026-12-25", "blocks": { "203.0.113.7/32": { "server": "nl-free-01", "at": "2026-12-25T13:04:05Z" } } }
 ```
 
 - Reset at 00:00 UTC (checked lazily on access).
