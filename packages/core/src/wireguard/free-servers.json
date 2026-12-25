@@ -1,0 +1,877 @@
+{
+  "extractedAt": "2026-12-25T20:21:42.086Z",
+  "servers": [
+    {
+      "name": "CA-FREE#31",
+      "country": "CA",
+      "city": "Montreal",
+      "entryIp": "195.242.214.162",
+      "publicKey": "358uOGHHss6pUT5v2enBtybHCun3iyH/l7g1t9BVfgo=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#32",
+      "country": "CA",
+      "city": "Montreal",
+      "entryIp": "195.242.214.178",
+      "publicKey": "BMcUDlAQ8NkaxEeQangFjGRRrVxSMKwTYw4mewc+zzQ=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#30",
+      "country": "CA",
+      "city": "Montreal",
+      "entryIp": "195.242.214.146",
+      "publicKey": "CDPzpwQ2oQuV6ImkpVkQ3OUzV1BDrvNLKqqtewqeFk4=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#33",
+      "country": "CA",
+      "city": "Montreal",
+      "entryIp": "195.242.214.194",
+      "publicKey": "JB84ctFi3l+gxJxr/kwYXlKwLcmqWxuuLBkpE1anmgo=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#7",
+      "country": "CA",
+      "city": "Toronto",
+      "entryIp": "149.22.82.55",
+      "publicKey": "32BouQp7QBFlZTBW8goSEE+kDnyEqbjYGKWNOdqx4DM=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#8",
+      "country": "CA",
+      "city": "Toronto",
+      "entryIp": "149.22.82.28",
+      "publicKey": "xw17Os6trr64hGzsWUPLYEkfDVcqxhAjp1xZ+RTSUnA=",
+      "port": 443
+    },
+    {
+      "name": "CA-FREE#13",
+      "country": "CA",
+      "city": "Vancouver",
+      "entryIp": "79.127.254.65",
+      "publicKey": "KiCvg9+bh7/ssQDALW3uXSTLaURS3mgZdi/O9CxlFXo=",
+      "port": 443
+    },
+    {
+      "name": "JP-FREE#26",
+      "country": "JP",
+      "city": "Tokyo",
+      "entryIp": "212.102.51.110",
+      "publicKey": "mortbpQLtauCXw+rSFfEty9xZa1kEAeB9iB/c8sw6Wo=",
+      "port": 443
+    },
+    {
+      "name": "JP-FREE#30",
+      "country": "JP",
+      "city": "Tokyo",
+      "entryIp": "149.88.103.38",
+      "publicKey": "80qDNuS6cbRa6m0nxDBaJxz4fU0VRaGWvIa5mGMZ1WI=",
+      "port": 443
+    },
+    {
+      "name": "JP-FREE#31",
+      "country": "JP",
+      "city": "Tokyo",
+      "entryIp": "149.88.103.33",
+      "publicKey": "A51GuD3kVrG+bw0ZYnmFvCpRDI6VktCHGRCTfLVf1jw=",
+      "port": 443
+    },
+    {
+      "name": "JP-FREE#19",
+      "country": "JP",
+      "city": "Tokyo",
+      "entryIp": "149.88.103.53",
+      "publicKey": "iJZK2duVi5TunYnIIDjQwmTvXZK4xzitCx+d09veiAQ=",
+      "port": 443
+    },
+    {
+      "name": "JP-FREE#18",
+      "country": "JP",
+      "city": "Tokyo",
+      "entryIp": "149.88.103.48",
+      "publicKey": "9Yy7/zeaFvKd/ETcLg0PvsJb5PVMj9dX4Wg7NVNVbCs=",
+      "port": 443
+    },
+    {
+      "name": "MX-FREE#12",
+      "country": "MX",
+      "city": "Mexico City",
+      "entryIp": "84.20.27.50",
+      "publicKey": "VIsNLxZusibbokXCLvUmRHmYhdIEUsWm+vGHoEvWd20=",
+      "port": 443
+    },
+    {
+      "name": "MX-FREE#15",
+      "country": "MX",
+      "city": "Mexico City",
+      "entryIp": "84.20.27.51",
+      "publicKey": "uK67VRNOHFP8JwJRqGdZ8Ax9Pu0M7ZGnHJ+DNq4TFiM=",
+      "port": 443
+    },
+    {
+      "name": "MX-FREE#16",
+      "country": "MX",
+      "city": "Mexico City",
+      "entryIp": "84.20.27.53",
+      "publicKey": "mkI+cC9ggzfMdZy1cl3Fl01gPJJxsLXjshXAN8EedQ8=",
+      "port": 443
+    },
+    {
+      "name": "MX-FREE#4",
+      "country": "MX",
+      "city": "Mexico City",
+      "entryIp": "149.102.224.38",
+      "publicKey": "QiIIKjq4mXIZYco5/U8GKs0FPqnET/jlsFYYIItmqV4=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#152",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.148",
+      "publicKey": "XzXW/7SkpR9MKZLrMZMTggt5mRs0YBA5w9H2d99kZVw=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#137",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.75",
+      "publicKey": "wnDzTUyqN8KFDQJEj0vbYwfcEQ4A8FEIO0ErLApJCE4=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#142",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.26",
+      "publicKey": "uZp/DOcYSAVEHjK8Ht9jG0K9pa2+Oe5rVXVglFHq6R8=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#159",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.80.114",
+      "publicKey": "l0aY6AaDREC7VEfYaC+pdYb4X+MH46kudYokLyof9U8=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#143",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.16",
+      "publicKey": "W58CuqiAcrmARA8pCyBHjTfSz2WzfW27a3zvN1EvdFQ=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#150",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.219",
+      "publicKey": "61WWXAHmcDtQcR2JLaGEjOIdDBdYPll7qMtRNPRkOlg=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#139",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.1",
+      "publicKey": "bF0RahG8sdUqVt/3Q3Awy46kJ06zV0mzywelGyM/DVw=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#148",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.91",
+      "publicKey": "5/vmn7KNRq84aRD4xmEWJGjiIyAUL1svzXVCvtO8DEI=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#135",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.65",
+      "publicKey": "CRa9u5EQnTH7nC0qAbFWeTN2adww6Tt+gutauCD27XU=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#140",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.6",
+      "publicKey": "fHQZJoKLRiQi/5QcPLE91BT8JTcArjR0l/PXWfv56yw=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#149",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.137",
+      "publicKey": "p3GNfkhyld5v3cODG9SVHjYCgFAzXfF4717xTxs6n3o=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#146",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.85",
+      "publicKey": "THs9F9xVAiGy48Mc0DnGGPFaVqypz4FtBLbn6Jw2BWM=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#157",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.106",
+      "publicKey": "V0F3qTpofzp/VUXX8hhmBksXcKJV9hNMOe3D2i3A9lk=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#141",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.36",
+      "publicKey": "dsRnvFvkIU88ibWwPaJ86srhLNHfiKUWxFTIpg4IOms=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#138",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.21",
+      "publicKey": "tHhN+km281/X+TgM628NVZaa0fMVrUwN1E3e5z99C1Q=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#162",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.130",
+      "publicKey": "aQ8bxW84kPY54cmd75U9rIHzg/mlpV1mJluXdm/6hFI=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#136",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.70",
+      "publicKey": "8xx8LqTpTHCEWou3Wu43p2CaEqnO9kcKQrLb+C8fZw8=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#147",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.90",
+      "publicKey": "DznTG0WjFUlvggmQ9FsoUvbrU6D9zz1YgdRImKR/+18=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#153",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.211",
+      "publicKey": "1+Zfm0ZR01P0ZZi+dNC46mDJdiVOLoM+OQPGjL+Z7DE=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#164",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.80.36",
+      "publicKey": "6feB39hRbn6JcvQ11wuwV23E0ErStdIbONfzzIuSH00=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#145",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.80",
+      "publicKey": "D+12YmseNb1z9Z1b1+6kffbYeeL1IIdoFxI8TLriYB8=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#144",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.31",
+      "publicKey": "BMVFYo1dYKoCWl6QJzrGjWzRxQVD5ZQ3D4/L331J52s=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#228",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "80.79.6.83",
+      "publicKey": "sxmZx2UwmABn6izyQWX7t16CU9g2GiNYzncun1VCUVc=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#231",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "190.2.149.217",
+      "publicKey": "oT8RknmSYsLqvQv68xcKiVY4PYpSiyM7YSL7efAFKXM=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#211",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.184.192.237",
+      "publicKey": "+GxYxraImkVSFa+QBuxpi+z8UwWnyR6WPD5SVowTCQU=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#249",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "45.82.64.229",
+      "publicKey": "B+8/S7eKHAysKlbtJc12EF0sjQjMwFopkCo7SehMvRQ=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#133",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "169.150.218.55",
+      "publicKey": "+bLlZyXzg3fqOcI7d41IYI4LON2+oDm3Yv6y8lNQWE4=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#151",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.107.56.143",
+      "publicKey": "xGIfeXZPiiMUX1lCAXA7VLX12RefzAZEevm6/Yd1yW4=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#255",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "175.110.113.31",
+      "publicKey": "qChf79BxfhrcftHG635nOx/tSYqSUx4EKo9AOafugVE=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#286",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "89.105.214.202",
+      "publicKey": "/h2pHzdoWcSO8hKA+lzwtmodGwYDGws0DV1htt17GGE=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#233",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "190.2.148.229",
+      "publicKey": "nSh+p9xSul8JZ93OqYsXVXCgcu0xwIXIbG+6YfgyKnk=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#210",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.132.176.124",
+      "publicKey": "AMfjmmymqmlXNko+r6W8LJLlWAiQj5XmMH51Sa1VFAM=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#209",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.184.195.132",
+      "publicKey": "TPu8MnOgTh1sg51EBNYVerjQU84Q+cXBpLPYgJJURS0=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#2",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "149.36.51.3",
+      "publicKey": "zcfEQgUoPLK2kvDicsA/4B9F2AI7qfxX5ueDo/Zcjj4=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#229",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "80.79.7.101",
+      "publicKey": "f+4yCs1s7oTFV0MDsFGmOdBYkxSg7K8/KyIA4cnOwzg=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#227",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "190.2.149.68",
+      "publicKey": "7NjSYlLYNuMradtXnylpKkQa8gM/2hJm5YJ/jYSWoDo=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#237",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "190.2.149.6",
+      "publicKey": "LqZ8NhgeZzmVLbYVoGECo64TT3p/CWzrxMxHpEyng34=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#248",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "190.2.151.14",
+      "publicKey": "zwqVDEcMVKdrKT1hSke1/WR9GYwFfBeWN3qzdGQMOR0=",
+      "port": 443
+    },
+    {
+      "name": "NL-FREE#243",
+      "country": "NL",
+      "city": "Amsterdam",
+      "entryIp": "185.185.50.91",
+      "publicKey": "mR5eHIcEOnMQyAtADTpkyLXLQvonbctHxe3gSyuz+xg=",
+      "port": 443
+    },
+    {
+      "name": "NO-FREE#7",
+      "country": "NO",
+      "city": "Oslo",
+      "entryIp": "95.173.205.166",
+      "publicKey": "Z2pGk23p2uYtzedagHPvrF4jKm3cLpZkPedHWlQtkmk=",
+      "port": 443
+    },
+    {
+      "name": "NO-FREE#8",
+      "country": "NO",
+      "city": "Oslo",
+      "entryIp": "95.173.205.160",
+      "publicKey": "Ij0q4D/YkXhxpK4p9sCeRxM6BmWGgkywRlFELLwW9xQ=",
+      "port": 443
+    },
+    {
+      "name": "NO-FREE#9",
+      "country": "NO",
+      "city": "Oslo",
+      "entryIp": "95.173.205.168",
+      "publicKey": "oiEljFqMNxeF9xsYdDQyItsFGDRw8wPmfnhh/h+Fi1g=",
+      "port": 443
+    },
+    {
+      "name": "PL-FREE#2",
+      "country": "PL",
+      "city": "Warsaw",
+      "entryIp": "217.138.209.18",
+      "publicKey": "tw0rM/g0IiZKM+Hz0T7jJTSDk8aiOgGEUuG6NkR2mik=",
+      "port": 443
+    },
+    {
+      "name": "PL-FREE#17",
+      "country": "PL",
+      "city": "Warsaw",
+      "entryIp": "149.102.244.67",
+      "publicKey": "IcOIsjkT7d0j4B72tWN2umTTj49q6cs4X3wgTHUSLjE=",
+      "port": 443
+    },
+    {
+      "name": "RO-FREE#21",
+      "country": "RO",
+      "city": "Bucharest",
+      "entryIp": "89.33.8.50",
+      "publicKey": "W/lgc+lCS5FHfNgfr3xuvnfoB8geoyyCZRgg2kTS8ww=",
+      "port": 443
+    },
+    {
+      "name": "RO-FREE#27",
+      "country": "RO",
+      "city": "Bucharest",
+      "entryIp": "31.14.252.2",
+      "publicKey": "M5oNbocDNjsEwPdPjvf0nSJbnlcRQ+yl49T5y/9rDgo=",
+      "port": 443
+    },
+    {
+      "name": "RO-FREE#28",
+      "country": "RO",
+      "city": "Bucharest",
+      "entryIp": "146.70.246.130",
+      "publicKey": "WFxt02BlKZXK8tMmgZ/q8IcnM7N8hXEhDpyaPhG3zXg=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#30",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "134.82.69.10",
+      "publicKey": "TyfPO865COFBMrJIqBGHNOs3d4Sb9pC0tLJdGculsmc=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#34",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "134.82.69.14",
+      "publicKey": "VUZRQ5JSdI/1ubYKkn7yCM72gwmevu/Eb8xr6fTnTEQ=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#4",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "149.50.211.159",
+      "publicKey": "o+vYNpIDzf302SLUBLAG9zBf+M3nBBoCq/uei1M/wws=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#29",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "134.82.69.9",
+      "publicKey": "c5OQACYp2107OLVm6Up9TeqeU1Ra38E7nvmebhy9Gzs=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#19",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "103.216.221.73",
+      "publicKey": "DU0jJf1tLDu9Nr84tFt1Eph27zsvI3Gu5dkwTGyE9Wk=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#25",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "134.82.69.5",
+      "publicKey": "XxUR1FEfeSRJvjs64tMx+OWSENR8GqJ/919uTH6g+1I=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#15",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "103.216.221.69",
+      "publicKey": "LzDybSqRbDLpmigYBYbCHyh9fMfphvcEYpV39GvTgE4=",
+      "port": 443
+    },
+    {
+      "name": "SG-FREE#7",
+      "country": "SG",
+      "city": "Singapore",
+      "entryIp": "149.50.211.149",
+      "publicKey": "wooCicf2PLNZjvDxVMVc/nrvFsFnNAU4n+AnKWVz8mg=",
+      "port": 443
+    },
+    {
+      "name": "CH-FREE#11",
+      "country": "CH",
+      "city": "Zurich",
+      "entryIp": "135.136.39.34",
+      "publicKey": "L6Vcy4PWQOyzFsjOI0GNCDypvzZfTuuZ14qmR1sT5QE=",
+      "port": 443
+    },
+    {
+      "name": "CH-FREE#8",
+      "country": "CH",
+      "city": "Zurich",
+      "entryIp": "149.88.27.235",
+      "publicKey": "n+45suXZtI1+TuZWtCnzGkXNBCgJB3wFZYIlBltpORM=",
+      "port": 443
+    },
+    {
+      "name": "CH-FREE#4",
+      "country": "CH",
+      "city": "Zurich",
+      "entryIp": "138.199.6.179",
+      "publicKey": "+WRsjA7z/PQqasrqiUVo3Tug+go7W2DXjO2p3TTeagk=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#102",
+      "country": "US",
+      "city": "Ashburn",
+      "entryIp": "149.88.18.238",
+      "publicKey": "VZghTYxgyeiYtJ8HcBRaOFRnRjqSoNYmHVSoOQLz3gA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#101",
+      "country": "US",
+      "city": "Ashburn",
+      "entryIp": "149.88.18.233",
+      "publicKey": "R0RqfuJtC/XoV7AoVJLE4Mut7awnOfdaAOyupja9HXk=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#99",
+      "country": "US",
+      "city": "Atlanta",
+      "entryIp": "149.102.242.98",
+      "publicKey": "03idG1N3+mPn+n2SRqYcdFdbeUYSirXzJVnIejIv30I=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#100",
+      "country": "US",
+      "city": "Atlanta",
+      "entryIp": "149.102.242.103",
+      "publicKey": "ScC9Xa17XOIaOKojR9deixPPrLtwdyAbnPOifwVHVh8=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#98",
+      "country": "US",
+      "city": "Atlanta",
+      "entryIp": "149.102.242.94",
+      "publicKey": "fjmcron5ORLeZigl+fJ00PJGgR/2brhc/HjC5fHSGg4=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#97",
+      "country": "US",
+      "city": "Atlanta",
+      "entryIp": "149.102.242.89",
+      "publicKey": "hHAVQ7Yq02DTvC9FaDjpVvbp4sIULN8ACQ15xwcokkU=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#116",
+      "country": "US",
+      "city": "Dallas",
+      "entryIp": "95.173.217.223",
+      "publicKey": "AaOgTOp3zrGebFWnD1k16SKV/cA+QZBFJJf5ItxbwAk=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#103",
+      "country": "US",
+      "city": "Dallas",
+      "entryIp": "95.173.217.65",
+      "publicKey": "t00VQfd/5e18CVfZh7DuFSuwYl+TJ75I7NbQf+BcNQc=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#104",
+      "country": "US",
+      "city": "Dallas",
+      "entryIp": "95.173.217.71",
+      "publicKey": "/Ey1fE42m/BxojdKXV8tmEBtjXQs+WMt3JM9HN/DVhQ=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#82",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "146.70.230.82",
+      "publicKey": "LnAW4J80mzbBRPWuJyPcT1H04MElAYZus93sOG4WCFE=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#1",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "146.70.230.146",
+      "publicKey": "gucaLaM/mgJQbHVvnZNtW+1L4Mi7E2mtTMrhS0K4miU=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#80",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "146.70.230.114",
+      "publicKey": "8jEgre7McUnWFLvjlQSenvYJgUGISWeNyLonrEupuDA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#81",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "146.70.230.98",
+      "publicKey": "OKHT7YYBH4VD4vmuxrpbWQtY4SIRHuibasAZthkWEzg=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#4",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "146.70.230.130",
+      "publicKey": "g0gQj1lhsEuyJcJlzVyjq7aQmtC+/ca05vqOqvCQ/zI=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#60",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "138.199.35.120",
+      "publicKey": "oGVahl/rkt0i22DILrVpPSmYZmqcmSup/HQ/upVf2Vg=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#2",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "89.187.185.161",
+      "publicKey": "ZEQHDxg/HbjznRvApyBWfUGs6T20Rvy0/DctZk6FvB4=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#66",
+      "country": "US",
+      "city": "Los Angeles",
+      "entryIp": "149.88.30.88",
+      "publicKey": "Uqp1/VJ/Lz2VoN/2D0HEG7G8WDxLJm7+JNC5KZrUREw=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#105",
+      "country": "US",
+      "city": "McAllen",
+      "entryIp": "79.127.147.88",
+      "publicKey": "+nfuVNp0Pevo7gksdbUCpgcNa+oowtZI/m031Ww3Iy0=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#51",
+      "country": "US",
+      "city": "Miami",
+      "entryIp": "146.70.147.98",
+      "publicKey": "8il/lBt/NRXyh309nNf6Ebcu8mtOIuI9QCZe1MAozSc=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#58",
+      "country": "US",
+      "city": "New York",
+      "entryIp": "146.70.202.2",
+      "publicKey": "wP/7Xi9sTiO1XMpLXf/OUJiJc1E0PA3KyskMtGajEFA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#57",
+      "country": "US",
+      "city": "New York",
+      "entryIp": "146.70.202.34",
+      "publicKey": "Y4jxn/IIoorfo/X99RZFU6HbL9WWn7ffGI5isYFU9lo=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#137",
+      "country": "US",
+      "city": "New York",
+      "entryIp": "194.180.34.8",
+      "publicKey": "01HVawb6Snd1f9KKpwjwp5Kaj4RU8pOt2O/iWOkTCEc=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#135",
+      "country": "US",
+      "city": "New York",
+      "entryIp": "194.180.34.6",
+      "publicKey": "55KvzQpZqLMxeIKQZyUvy6rD+uRaMmlZoFxiChC1rTI=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#143",
+      "country": "US",
+      "city": "New York",
+      "entryIp": "194.180.34.5",
+      "publicKey": "xKAYCUoY94y6pjUfSg5/anr1E/t/eKUucjj2f8MziSA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#145",
+      "country": "US",
+      "city": "San Jose",
+      "entryIp": "172.240.229.3",
+      "publicKey": "LfKBOgy8rvpN4zqX7sDVUWRFnYjPmXKHh8xtjGiGOUw=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#36",
+      "country": "US",
+      "city": "San Jose",
+      "entryIp": "149.22.84.149",
+      "publicKey": "+tBxOtFy6U050wKXUHW16Ya8gzRVoAGdSZGQ2PokrGA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#107",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.22.88.139",
+      "publicKey": "yT2Tued8a5BBI+AL0o+Kc3oSQdQlUew8tRzrHTYQnV4=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#96",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.40.62.119",
+      "publicKey": "jShHBnjRpU3cgm2apLl0OElwSK0fs/gJTm9nnjdO8Ec=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#27",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.22.88.58",
+      "publicKey": "W0ke+9ooJLu/AnDM3pcbkn8e+PfjScXywBCsXdlEmwE=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#108",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.22.88.144",
+      "publicKey": "4btNnE0wgT8Ago43+/EsNtsUqqnxCZnsUuluZCoW1VY=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#109",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.22.88.129",
+      "publicKey": "0q5TxQQMNVQ6wEcLqnHa20G0DP/fpk8YdgLJUYApfTo=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#110",
+      "country": "US",
+      "city": "Seattle",
+      "entryIp": "149.22.88.134",
+      "publicKey": "+jrADbkVi4gUDKXUOoVawmddiYszxvnh4HHyyknKiBs=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#76",
+      "country": "US",
+      "city": "Secaucus",
+      "entryIp": "151.243.141.164",
+      "publicKey": "v5X/QsIRV2BRh6XKeDk1+NOiqAZDYYTD6xL3Qiu/b2g=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#71",
+      "country": "US",
+      "city": "Secaucus",
+      "entryIp": "151.243.141.160",
+      "publicKey": "qwoWn5tpqguIWdYpsIjUIMnrMT0dtxnrKwSUB4ZvMTA=",
+      "port": 443
+    },
+    {
+      "name": "US-FREE#84",
+      "country": "US",
+      "city": "Secaucus",
+      "entryIp": "151.243.141.166",
+      "publicKey": "eAXAQ+pjJuejhTOjyCnC39GS/8lv8Zw7Cj5u7gMzIgE=",
+      "port": 443
+    }
+  ]
+}
