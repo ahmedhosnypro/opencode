@@ -58,6 +58,36 @@ describe("retryOnFreeLimit", () => {
     expect(calls).toBe(1)
   })
 
+  test("rotation failure rethrows the original limit refusal", async () => {
+    WireGuard.resetForTests()
+    let starts = 0
+    WireGuard.tunnelFactoryForTests({
+      listConfigs: async () => ["nl-free-01"],
+      start: async (name: string) => {
+        starts++
+        if (starts > 1) throw new Error("wireguard: rotation failed")
+        return { name, egressIp: "198.51.100.1", port: 26300, close: () => {} }
+      },
+      baselineIp: async () => "203.0.113.1",
+      ledgerPath: `${import.meta.dir}/../../../test/tmp-retry4-${Math.random().toString(36).slice(2)}.json`,
+    })
+    WireGuard.configure({ enabled: true })
+    let calls = 0
+    const error: unknown = await retryOnFreeLimit("opencode", () =>
+      WireGuard.withTunnel("opencode", async () => {
+        calls++
+        throw limitResponse()
+      }),
+    ).then(
+      () => undefined,
+      (cause) => cause,
+    )
+    expect(calls).toBe(1)
+    expect(error).toBeInstanceOf(Response)
+    expect((error as Response).status).toBe(429)
+    expect((error as { cause?: unknown }).cause).toBeInstanceOf(Error)
+  })
+
   test("second consecutive limit error propagates", async () => {
     WireGuard.resetForTests()
     WireGuard.tunnelFactoryForTests({

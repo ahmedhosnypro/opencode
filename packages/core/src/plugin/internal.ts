@@ -285,6 +285,7 @@ const post = [
   ConfigSessionSearchPlugin.Plugin,
   ConfigObservers.snapshot,
   ConfigObservers.toolOutput,
+  ConfigObservers.wireguard,
   ConfigSkillPlugin.CompatibilityPlugin,
   ConfigSkillPlugin.Plugin,
   McpSkillPlugin.Plugin,

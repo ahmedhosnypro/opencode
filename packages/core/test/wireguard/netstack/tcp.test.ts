@@ -231,6 +231,21 @@ describe("TcpDialer", () => {
     await closing
   })
 
+  test("dialer.close() settles a pending dial", async () => {
+    let sendPacket: (p: Uint8Array) => void = () => {}
+    const dialer = new TcpDialer({ localIp: LOCAL, sendPacket: (p) => sendPacket(p), manualTick: true })
+    sendPacket = () => {} // silent peer: the SYN is never answered
+    const attempt = dialer.connect(REMOTE, PORT)
+    let settled = false
+    let message: string | undefined
+    attempt.then(() => {}, (error: Error) => { settled = true; message = error.message })
+    dialer.close()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(settled).toBe(true)
+    expect(message).toBe("tcp: dialer closed")
+    await attempt.catch(() => {})
+  })
+
   test("RST during connect fails fast", async () => {
     let sendPacket: (p: Uint8Array) => void = () => {}
     const dialer = new TcpDialer({ localIp: LOCAL, sendPacket: (p) => sendPacket(p), manualTick: true })

@@ -17,6 +17,7 @@ import { ShellSelect } from "../../shell/select.js"
 import { Snapshot } from "../../snapshot.js"
 import { ToolOutput } from "../../tool-output.js"
 import { WorktreeStrategies } from "../../worktree/strategies.js"
+import { WireGuard } from "../../wireguard/runtime.js"
 import { ConfigIntegration } from "../integration.js"
 import { ConfigEntryObserver } from "./entry-observer.js"
 
@@ -161,4 +162,27 @@ export const worktree = observer({
         }
       })
     }),
+})
+
+// The WireGuard runtime is a process-global singleton configured by merge, so
+// every field is passed: a setting removed from config resets on the next apply.
+export function applyWireguard(entries: readonly Entry[]) {
+  const configured = Config.latest(entries, "wireguard")
+  WireGuard.configure({
+    enabled: configured?.enabled === true,
+    configDir: configured?.configDir,
+    providerId: configured?.providerId,
+  })
+}
+
+export const wireguard = define({
+  id: "opencode.config.wireguard",
+  effect: Effect.fn(function* (ctx) {
+    const config = yield* Config.Service
+    const apply = Effect.gen(function* () {
+      applyWireguard(yield* config.entries())
+    })
+    yield* ConfigEntryObserver.observe(config, ctx.event, apply)
+    yield* apply
+  }),
 })

@@ -196,7 +196,7 @@ class Connection {
     }
   }
 
-  async write(data: Uint8Array, now: number): Promise<void> {
+  async write(data: Uint8Array): Promise<void> {
     if (this.state !== "established") throw this.error ?? new Error("tcp: not established")
     for (let offset = 0; offset < data.length; offset += this.dialer.mss) {
       const chunk = data.subarray(offset, Math.min(offset + this.dialer.mss, data.length))
@@ -206,7 +206,15 @@ class Connection {
         if (this.error) throw this.error
       }
       if (this.state !== "established") throw this.error ?? new Error("tcp: not established")
-      const segment: OutSegment = { seq: this.sndNext, data: chunk.slice(), sentAt: now, rto: RTO_INITIAL_MS, attempts: 0 }
+      // Stamped at emission: a chunk gated by the zero-window loop would else
+      // carry the call-time clock and look retransmit-due on the next poll.
+      const segment: OutSegment = {
+        seq: this.sndNext,
+        data: chunk.slice(),
+        sentAt: Date.now(),
+        rto: RTO_INITIAL_MS,
+        attempts: 0,
+      }
       this.outbox.push(segment)
       this.emit(PSH | ACK, chunk)
       this.sndNext += chunk.length
@@ -354,7 +362,7 @@ export class TcpDialer {
       remoteIp: connection.remoteIp,
       remotePort: connection.remotePort,
       read: () => connection.read(),
-      write: async (data: Uint8Array) => connection.write(data, Date.now()),
+      write: async (data: Uint8Array) => connection.write(data),
       close: async () => {
         await connection.close(Date.now())
         this.forget(connection)
@@ -368,10 +376,12 @@ export class TcpDialer {
 
   close(): void {
     if (this.timer) clearInterval(this.timer)
-    for (const connection of this.connections.values()) {
+    for (const connection of [...this.connections.values()]) {
+      connection.error ??= new Error("tcp: dialer closed")
       connection.state = "closed"
       connection.closed = true
       connection.wakePublic()
+      this.connectFailed(connection)
     }
     this.connections.clear()
   }

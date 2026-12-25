@@ -325,7 +325,7 @@ function modelFromLanguage(info: RuntimeInfo, entry: LanguageEntry) {
         // Mid-stream refusals retry only when nothing was emitted yet, so a
         // partial answer is never duplicated.
         if (emitted === 0 && WireGuard.targets(providerID) && (await isFreeLimitRefusal(error))) {
-          await WireGuard.rotate()
+          await rotateOrRethrow(error)
           const retry = await attempt()
           for await (const part of retry.stream) yield* streamPartEvents(state, part)
           return
@@ -393,8 +393,20 @@ export async function retryOnFreeLimit<T>(providerId: string, attempt: () => Pro
     return await attempt()
   } catch (error) {
     if (!WireGuard.targets(providerId) || !(await isFreeLimitRefusal(error))) throw error
-    await WireGuard.rotate()
+    await rotateOrRethrow(error)
     return attempt()
+  }
+}
+
+// A failed rotation must not replace the free-limit refusal: callers classify the
+// original error, so it wins and the rotation failure rides as its cause.
+async function rotateOrRethrow(original: unknown) {
+  try {
+    await WireGuard.rotate()
+  } catch (cause) {
+    const refusal = original as Error
+    refusal.cause = cause
+    throw refusal
   }
 }
 
