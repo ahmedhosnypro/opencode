@@ -23,6 +23,7 @@ export function buildDnsQuery(id: number, name: string): Uint8Array {
 
 function skipName(data: Uint8Array, offset: number): number {
   while (true) {
+    if (offset >= data.length) throw new Error("dns: truncated name")
     const length = data[offset]
     if (length === 0) return offset + 1
     if (length & 0xc0) return offset + 2 // compression pointer
@@ -49,6 +50,7 @@ export function parseDnsA(data: Uint8Array): string[] {
     const rdLength = view.getUint16(offset + 8)
     offset += 10
     if (type === 1 && rdLength === 4) {
+      if (offset + 4 > data.length) throw new Error("dns: truncated A record")
       results.push(`${data[offset]}.${data[offset + 1]}.${data[offset + 2]}.${data[offset + 3]}`)
     }
     offset += rdLength
