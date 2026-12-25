@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test"
-import { x25519Public, x25519Dh, kdf, tai64n, wgNonce, mac1Key } from "../../src/wireguard/crypto.js"
+import { x25519Public, x25519Dh, kdf, tai64n, wgNonce, mac1Key, wgMac } from "../../src/wireguard/crypto.js"
 
-const hex = (s: string) => Uint8Array.from(s.match(/../g)!.map((b) => parseInt(b, 16)))
+const hex = (s: string) => Uint8Array.from(s.match(/../g)?.map((b) => parseInt(b, 16)) ?? [])
 const toHex = (b: Uint8Array) => Buffer.from(b).toString("hex")
 
 describe("x25519", () => {
@@ -24,6 +24,39 @@ describe("x25519", () => {
 })
 
 describe("kdf", () => {
+  test("official wireguard-go KDF vectors", () => {
+    // device/kdf_test.go @ WireGuard/wireguard-go master
+    const vectors = [
+      {
+        key: "746573742d6b6579",
+        input: "746573742d696e707574",
+        t0: "6f0e5ad38daba1bea8a0d213688736f19763239305e0f58aba697f9ffc41c633",
+        t1: "df1194df20802a4fe594cde27e92991c8cae66c366e8106aaa937a55fa371e8a",
+        t2: "fac6e2745a325f5dc5d11a5b165aad08b0ada28e7b4e666b7c077934a4d76c24",
+      },
+      {
+        key: "776972656775617264",
+        input: "776972656775617264",
+        t0: "491d43bbfdaa8750aaf535e334ecbfe5129967cd64635101c566d4caefda96e8",
+        t1: "1e71a379baefd8a79aa4662212fcafe19a23e2b609a3db7d6bcba8f560e3d25f",
+        t2: "31e1ae48bddfbe5de38f295e5452b1909a1b4e38e183926af3780b0c1e1f0160",
+      },
+      {
+        key: "",
+        input: "",
+        t0: "8387b46bf43eccfcf349552a095d8315c4055beb90208fb1be23b894bc2ed5d0",
+        t1: "58a0e5f6faefccf4807bff1f05fa8a9217945762040bcec2f4b4a62bdfe0e86e",
+        t2: "0ce6ea98ec548f8e281e93e32db65621c45eb18dc6f0a7ad94178610a2f7338e",
+      },
+    ]
+    for (const v of vectors) {
+      const [t0, t1, t2] = kdf(hex(v.key), hex(v.input))
+      expect(toHex(t0)).toBe(v.t0)
+      expect(toHex(t1)).toBe(v.t1)
+      expect(toHex(t2)).toBe(v.t2)
+    }
+  })
+
   test("three outputs, deterministic, input-sensitive", () => {
     const ck = new Uint8Array(32).fill(1)
     const [a1, b1, c1] = kdf(ck, new TextEncoder().encode("data"))
@@ -36,6 +69,18 @@ describe("kdf", () => {
     expect(a1.length).toBe(32)
     expect(b1.length).toBe(32)
     expect(c1.length).toBe(32)
+  })
+})
+
+describe("wgMac", () => {
+  test("16-byte keyed BLAKE2s digest (MAC1/MAC2 size)", () => {
+    // Reference values from CPython hashlib.blake2s(digest_size=16, key=...)
+    expect(toHex(wgMac(new Uint8Array(32).fill(9), new TextEncoder().encode("abc")))).toBe(
+      "4638a2bde43c665f2d0bd72f33fe821d",
+    )
+    expect(toHex(wgMac(new Uint8Array(32), new TextEncoder().encode("abc")))).toBe(
+      "25cbc82fd5b1e27b931777d77965336b",
+    )
   })
 })
 

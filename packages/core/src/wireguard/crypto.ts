@@ -29,15 +29,18 @@ export function wgHash(data: Uint8Array): Uint8Array {
   return blake2s(data)
 }
 
+// WG MAC (MAC1/MAC2): keyed BLAKE2s with a 16-byte digest.
 export function wgMac(key: Uint8Array, data: Uint8Array): Uint8Array {
-  return blake2s(data, 32, key)
+  return blake2s(data, 16, key)
 }
 
-// WG KDF: t0 = HMAC(ck, d || 0x1); t1 = HMAC(ck, t0 || 0x2); t2 = HMAC(ck, t0 || t1 || 0x3)
+// WG KDF (HKDF, BLAKE2s-HMAC): prk = HMAC(ck, d); t0 = HMAC(prk, 0x1);
+// t1 = HMAC(prk, t0 || 0x2); t2 = HMAC(prk, t1 || 0x3)
 export function kdf(chainingKey: Uint8Array, data: Uint8Array): [Uint8Array, Uint8Array, Uint8Array] {
-  const t0 = hmacBlake2s(chainingKey, new Uint8Array([...data, 1]))
-  const t1 = hmacBlake2s(chainingKey, new Uint8Array([...t0, 2]))
-  const t2 = hmacBlake2s(chainingKey, new Uint8Array([...t0, ...t1, 3]))
+  const prk = hmacBlake2s(chainingKey, data)
+  const t0 = hmacBlake2s(prk, new Uint8Array([1]))
+  const t1 = hmacBlake2s(prk, new Uint8Array([...t0, 2]))
+  const t2 = hmacBlake2s(prk, new Uint8Array([...t1, 3]))
   return [t0, t1, t2]
 }
 
