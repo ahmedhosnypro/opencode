@@ -8,6 +8,7 @@ const RTO_INITIAL_MS = 1_000
 const RTO_MAX_MS = 30_000
 const MAX_ATTEMPTS = 5
 const RECV_WINDOW = 65_535
+const CLOSE_TIMEOUT_MS = 10_000
 
 export interface TcpStream {
   readonly remoteIp: string
@@ -43,6 +44,7 @@ class Connection {
   private waiters = new Set<() => void>()
   private synAttempts = 0
   private synSentAt = 0
+  private finSentAt = 0
 
   constructor(
     readonly remoteIp: string,
@@ -105,8 +107,16 @@ class Connection {
   }
 
   handleSegment(flags: number, seq: number, ack: number, peerWindow: number, payload: Uint8Array, now: number) {
+    if (peerWindow > this.peerWindow) this.wake() // a window update can release gated writers
     this.peerWindow = peerWindow
     if (this.state === "syn_sent") {
+      if (flags & RST) {
+        this.error = new Error(`tcp: connection refused by ${this.remoteIp}:${this.remotePort}`)
+        this.state = "closed"
+        this.closed = true
+        this.dialer.connectFailed(this)
+        return
+      }
       if (!(flags & SYN) || !(flags & ACK)) return
       if (ack !== this.sndNext + 1) return
       this.sndNext += 1
@@ -190,6 +200,12 @@ class Connection {
     if (this.state !== "established") throw this.error ?? new Error("tcp: not established")
     for (let offset = 0; offset < data.length; offset += this.dialer.mss) {
       const chunk = data.subarray(offset, Math.min(offset + this.dialer.mss, data.length))
+      // Wait for room in the peer's advertised receive window before emitting.
+      while (this.state === "established" && this.sndNext + chunk.length - this.sndUna > this.peerWindow) {
+        await this.waitForData()
+        if (this.error) throw this.error
+      }
+      if (this.state !== "established") throw this.error ?? new Error("tcp: not established")
       const segment: OutSegment = { seq: this.sndNext, data: chunk.slice(), sentAt: now, rto: RTO_INITIAL_MS, attempts: 0 }
       this.outbox.push(segment)
       this.emit(PSH | ACK, chunk)
@@ -216,6 +232,14 @@ class Connection {
         }
         this.emit(SYN, new Uint8Array(0), true)
       }
+      return
+    }
+    if (this.state === "fin_wait" && now - this.finSentAt >= CLOSE_TIMEOUT_MS) {
+      this.error = new Error(`tcp: close timeout to ${this.remoteIp}:${this.remotePort}`)
+      this.state = "closed"
+      this.closed = true
+      this.wake()
+      this.dialer.forget(this)
       return
     }
     for (const segment of this.outbox) {
@@ -254,14 +278,15 @@ class Connection {
   async close(now: number): Promise<void> {
     if (this.state !== "established") return
     this.state = "fin_wait"
+    this.finSentAt = now
     this.outbox.push({ seq: this.sndNext, data: new Uint8Array(0), sentAt: now, rto: RTO_INITIAL_MS, attempts: 0 })
     this.emit(FIN | ACK, new Uint8Array(0))
     this.sndNext += 1
-    const deadline = now + 10_000
-    while (this.state === "fin_wait" && now < deadline) {
+    // poll() enforces the deadline and wakes us; every other exit also wakes.
+    while (this.state === "fin_wait") {
       await this.waitForData()
-      now = Date.now()
     }
+    if (this.error) throw this.error
   }
 }
 

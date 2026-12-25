@@ -14,6 +14,10 @@ class ScriptedPeer {
   private theirSeq = 0
   dropNext = 0                        // drop this many incoming data segments
   reorder: Uint8Array[] = []          // hold-back buffer
+  advertiseWindow = 65535             // receive window advertised in outgoing segments
+  resetOnSyn = false                  // answer the SYN with RST instead of SYN+ACK
+  silentClose = false                 // ignore FIN instead of answering it
+  dataSegments = 0                    // data segments received from the client
   private localPort = 0               // the client's port, learned from incoming segments
   constructor(private dialer: TcpDialer) {}
 
@@ -31,7 +35,7 @@ class ScriptedPeer {
     view.setUint32(8, ack)
     header[12] = 5 << 4
     header[13] = flags
-    view.setUint16(14, 65535)
+    view.setUint16(14, this.advertiseWindow)
     header.set(payload, 20)
     return header
   }
@@ -41,7 +45,12 @@ class ScriptedPeer {
     const parsed = parseIpv4(packet)
     const seg = this.parseSeg(parsed.payload)
     this.localPort = seg.sport
+    if (seg.payload.length > 0) this.dataSegments++
     if (seg.flags & 0x02 && !(seg.flags & 0x10)) {
+      if (this.resetOnSyn) {
+        this.send(0x04, this.seq, seg.seq + 1)
+        return
+      }
       // SYN → SYN+ACK
       this.theirSeq = seg.seq + 1
       this.send(0x12, this.seq, this.theirSeq)
@@ -49,6 +58,7 @@ class ScriptedPeer {
       return
     }
     if (seg.flags & 0x01) {
+      if (this.silentClose) return
       // FIN → ACK + FIN
       this.send(0x10, this.seq, seg.seq + 1)
       this.send(0x11, this.seq, seg.seq + 1)
@@ -78,6 +88,11 @@ class ScriptedPeer {
   flush() {
     for (const packet of this.toLocal) this.dialer.handlePacket(parseIpv4(packet))
     this.toLocal = []
+  }
+
+  // Push a bare ACK advertising the current window (window reopen scenario).
+  windowUpdate() {
+    this.send(0x10, this.seq, this.theirSeq)
   }
 }
 
@@ -145,6 +160,93 @@ describe("TcpDialer", () => {
     for (let i = 0; i < 40; i++) dialer.poll(Date.now() + i * 1_000)
     await new Promise((resolve) => setTimeout(resolve, 10))
     expect(settled).toBe(true)
+    await attempt.catch(() => {})
+  })
+
+  test("close times out against a silent peer", async () => {
+    let sendPacket: (p: Uint8Array) => void = () => {}
+    const dialer = new TcpDialer({ localIp: LOCAL, sendPacket: (p) => sendPacket(p), manualTick: true })
+    const peer = new ScriptedPeer(dialer)
+    sendPacket = (p) => peer.receive(p)
+    peer.silentClose = true
+
+    const connecting = dialer.connect(REMOTE, PORT)
+    peer.flush()
+    const stream = await connecting
+    const writeDone = stream.write(new TextEncoder().encode("bye"))
+    peer.flush()
+    await writeDone
+    peer.flush()
+    const chunks = await drain(stream, 1)
+    expect(new TextDecoder().decode(chunks[0])).toBe("bye")
+
+    const closing = stream.close()
+    let settled = false
+    let message: string | undefined
+    closing.then(() => {}, (error: Error) => { settled = true; message = error.message })
+    // The peer never answers the FIN; poll sweeps must leave close pending before the deadline...
+    for (let i = 1; i <= 9; i++) {
+      dialer.poll(Date.now() + i * 1_000)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+    expect(settled).toBe(false)
+    // ...and settle with a timeout error once the 10s deadline passes.
+    dialer.poll(Date.now() + 10_000)
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(settled).toBe(true)
+    expect(message).toContain("close timeout")
+    await closing.catch(() => {})
+  })
+
+  test("zero-window peer gates writes until the window reopens", async () => {
+    let sendPacket: (p: Uint8Array) => void = () => {}
+    const dialer = new TcpDialer({ localIp: LOCAL, sendPacket: (p) => sendPacket(p), manualTick: true })
+    const peer = new ScriptedPeer(dialer)
+    sendPacket = (p) => peer.receive(p)
+    peer.advertiseWindow = 0
+
+    const connecting = dialer.connect(REMOTE, PORT)
+    peer.flush()
+    const stream = await connecting
+
+    const writeDone = stream.write(new TextEncoder().encode("gated"))
+    let writeSettled = false
+    writeDone.then(() => { writeSettled = true }, () => { writeSettled = true })
+    await new Promise((resolve) => setTimeout(resolve, 10))
+    expect(writeSettled).toBe(false)
+    expect(peer.dataSegments).toBe(0) // nothing emitted while the window is zero
+
+    peer.advertiseWindow = 65535
+    peer.windowUpdate()
+    peer.flush() // the window update wakes the gated writer, which emits
+    await new Promise((resolve) => setTimeout(resolve, 0)) // let the emit reach the peer
+    peer.flush() // deliver the echo so the write can complete
+    await writeDone
+    expect(peer.dataSegments).toBe(1)
+    peer.flush()
+    const chunks = await drain(stream, 1)
+    expect(new TextDecoder().decode(chunks[0])).toBe("gated")
+    const closing = stream.close()
+    peer.flush()
+    await closing
+  })
+
+  test("RST during connect fails fast", async () => {
+    let sendPacket: (p: Uint8Array) => void = () => {}
+    const dialer = new TcpDialer({ localIp: LOCAL, sendPacket: (p) => sendPacket(p), manualTick: true })
+    const peer = new ScriptedPeer(dialer)
+    sendPacket = (p) => peer.receive(p)
+    peer.resetOnSyn = true
+
+    const attempt = dialer.connect(REMOTE, PORT)
+    peer.flush() // deliver the RST
+    let settled = false
+    let message: string | undefined
+    attempt.then(() => {}, (error: Error) => { settled = true; message = error.message })
+    // Well under the 5×1s SYN retry budget.
+    await new Promise((resolve) => setTimeout(resolve, 10))
+    expect(settled).toBe(true)
+    expect(message).toContain("connection refused")
     await attempt.catch(() => {})
   })
 })
