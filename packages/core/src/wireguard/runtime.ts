@@ -107,7 +107,7 @@ async function listConfigs(): Promise<string[]> {
   if (factory) return factory.listConfigs()
   try {
     const files = await Array.fromAsync(new Bun.Glob("*.conf").scan({ cwd: configDir() }))
-    return files.sort()
+    return files.sort().map((file) => file.replace(/\.conf$/, ""))
   } catch {
     return []
   }
