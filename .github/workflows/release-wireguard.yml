@@ -76,6 +76,7 @@ jobs:
           OPENCODE_TARGET: ${{ matrix.target }}
           OPENCODE_VERSION: ${{ steps.upstream.outputs.version }}
           OPENCODE_CHANNEL: wireguard
+          GH_TOKEN: ${{ github.token }}
         run: |
           for i in 1 2 3 4; do
             bun run build && break
