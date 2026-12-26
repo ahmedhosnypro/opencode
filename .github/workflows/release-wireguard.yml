@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [linux-x64-musl, linux-x64, linux-arm64-musl]
+        target: [linux-x64-musl, linux-x64, linux-arm64-musl, windows-x64, windows-arm64, darwin-arm64, darwin-x64]
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
