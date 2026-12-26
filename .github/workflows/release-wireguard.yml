@@ -60,13 +60,21 @@ jobs:
           path: ${{ runner.temp }}/web
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Resolve upstream published version
+        id: upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(gh api repos/anomalyco/opencode/releases/latest --jq '.tag_name' | sed 's/^v//')
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "upstream opencode version: $V"
       - name: Build CLI (${{ matrix.target }})
         working-directory: packages/cli
         env:
           BUN_COMPILE_RELEASE: bun-v1.4.4
           OPENCODE_WEB_DIR: ${{ runner.temp }}/web
           OPENCODE_TARGET: ${{ matrix.target }}
-          OPENCODE_VERSION: ${{ inputs.version }}
+          OPENCODE_VERSION: ${{ steps.upstream.outputs.version }}
           OPENCODE_CHANNEL: wireguard
         run: bun run build
       - name: Zip artifact
