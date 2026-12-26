@@ -139,9 +139,14 @@
     "printWidth": 120
   },
   "trustedDependencies": [
+    "@ast-grep/cli",
+    "@ibm/plex",
+    "@parcel/watcher",
     "esbuild",
     "node-pty",
-    "protobufjs"
+    "protobufjs",
+    "sharp",
+    "workerd"
   ],
   "overrides": {
     "@opentui/core": "catalog:",
