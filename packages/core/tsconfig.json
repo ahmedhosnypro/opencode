@@ -15,5 +15,4 @@
     "tsBuildInfoFile": "node_modules/.ts-dist/source.tsbuildinfo"
   },
   "include": ["src"],
-  "files": ["src/wireguard/free-servers.json"]
 }

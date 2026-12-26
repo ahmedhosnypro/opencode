@@ -355,10 +355,14 @@ const Root = Spec.make(typeof OPENCODE_CLI_NAME === "string" ? OPENCODE_CLI_NAME
       globalFlags: ServerFlags,
       commands: [
         Spec.make("generate", {
-          description: "Write one .conf per bundled free server using the device key from an existing config",
+          description: "Write one .conf per free server using the device key from an existing config",
           params: {
             from: Flag.String("from").pipe(
               Flag.withDescription("Path to an existing .conf carrying the device private key"),
+              Flag.optional,
+            ),
+            servers: Flag.String("servers").pipe(
+              Flag.withDescription("Path to a free-servers.json (extracted from Proton's server list)"),
               Flag.optional,
             ),
             dir: Flag.String("dir").pipe(
