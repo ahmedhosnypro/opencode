@@ -1,6 +1,8 @@
 export * as SessionStep from "./step.js"
 
 import { AI, AIError, type LLMRequest, type ToolCall } from "@opencode/ai/effect"
+import { CurrentProxy } from "../../effect/app-node-platform.js"
+import { WireGuard } from "../../wireguard/runtime.js"
 import type { Agent } from "@opencode/schema/agent"
 import { Cause, Clock, Context, Data, Deferred, Effect, Exit, Fiber, Option, Stream } from "effect"
 import { SessionError } from "@opencode/schema/session-error"
@@ -143,8 +145,14 @@ export const make = Effect.gen(function* () {
     // A local execution starts only after its Tool.Called publication completes.
     // Read to the end, not just the finish event, so the next request can reuse this response.
     // The span covers only the provider stream, so model time separates from tools, which run in this consumer.
-    const providerStream = llm.stream(input.prepared.request, input.prepared.options).pipe(
+    // A targeted provider's request rides the WireGuard tunnel; the proxy URL is undefined otherwise.
+    const proxyUrl = yield* Effect.promise(() => WireGuard.proxyFor(input.model.ref.providerID))
+    const baseStream = llm.stream(input.prepared.request, input.prepared.options).pipe(
       Stream.provideContext(input.prepared.context ?? Context.empty()),
+    )
+    const scoped =
+      proxyUrl === undefined ? baseStream : Stream.provideService(baseStream, CurrentProxy, { proxyUrl })
+    const providerStream = scoped.pipe(
       Stream.withSpan("LLM.stream", { attributes: modelAttributes }),
       Stream.runForEach((event) =>
         Effect.gen(function* () {
@@ -328,6 +336,34 @@ export const make = Effect.gen(function* () {
           !recorded.outputStarted
         )
           return Outcome.RecoverFull()
+        // A free-limit refusal on a tunneled provider rotates to a fresh exit and retries once nothing
+        // was emitted; rotation failures (cap, exhaustion) surface the original refusal.
+        if (
+          proxyUrl !== undefined &&
+          !recorded.outputStarted &&
+          llmError !== undefined &&
+          llmFailure instanceof AIError &&
+          llmFailure.reason._tag === "QuotaExceeded" &&
+          typeof llmFailure.reason.body === "string" &&
+          llmFailure.reason.body.includes("FreeUsageLimitError")
+        ) {
+          yield* Effect.logWarning("free usage limit reached; rotating the wireguard tunnel and retrying", {
+            sessionID: input.sessionID,
+            model: input.model.ref,
+          })
+          const rotated = yield* Effect.promise(() => WireGuard.rotate()).pipe(Effect.exit)
+          if (Exit.isSuccess(rotated)) {
+            yield* publisher.startAssistant()
+            return Outcome.Retry({
+              error: llmError,
+              decision: { retry: true, attempt: 1, delay: 0 },
+            })
+          }
+          yield* Effect.logWarning("wireguard rotation failed; surfacing the original refusal", {
+            sessionID: input.sessionID,
+            error: `${Cause.squash(rotated.cause)}`,
+          })
+        }
         const retry =
           llmFailure &&
           llmError &&

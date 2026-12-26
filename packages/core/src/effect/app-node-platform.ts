@@ -58,6 +58,33 @@ const withClientCertificate = Layer.effect(
 /** The HTTP client behind `AI`: model requests, media downloads and Realtime. */
 export class AIHttpClient extends Context.Service<AIHttpClient, HttpClient.HttpClient>()("@opencode/AIHttpClient") {}
 
+/** Provided per model request when the WireGuard tunnel should carry it. */
+export class CurrentProxy extends Context.Service<CurrentProxy, { readonly proxyUrl: string }>()(
+  "@opencode/AIWireguardProxy",
+) {}
+
+// Routes the request through the tunnel's HTTP CONNECT proxy via Bun's fetch `proxy` option.
+const withWireguardProxy = Layer.effect(
+  HttpClient.HttpClient,
+  Effect.gen(function* () {
+    const client = yield* HttpClient.HttpClient
+    return HttpClient.transform(client, (effect, request) =>
+      Effect.gen(function* () {
+        const proxy = yield* Effect.serviceOption(CurrentProxy)
+        if (Option.isNone(proxy)) return yield* effect
+        const init: RequestInit = Option.getOrElse(yield* Effect.serviceOption(FetchHttpClient.RequestInit), () => ({}))
+        return yield* HttpClient.execute(request).pipe(
+          Effect.provide(FetchHttpClient.layer),
+          Effect.provideService(FetchHttpClient.RequestInit, {
+            ...init,
+            proxy: proxy.value.proxyUrl,
+          } as BunFetchRequestInit),
+        )
+      }),
+    )
+  }),
+)
+
 export const aiHttpClient = makeGlobalNode({
   service: AIHttpClient,
   layer: Layer.effect(
@@ -69,7 +96,7 @@ export const aiHttpClient = makeGlobalNode({
         request.headers["user-agent"] ? request : HttpClientRequest.setHeader(request, "User-Agent", userAgent),
       )
     }),
-  ).pipe(Layer.provide(withoutBunTimeout), Layer.provide(withClientCertificate)),
+  ).pipe(Layer.provide(withoutBunTimeout), Layer.provide(withClientCertificate), Layer.provide(withWireguardProxy)),
   deps: [App.node, httpClient],
 })
 

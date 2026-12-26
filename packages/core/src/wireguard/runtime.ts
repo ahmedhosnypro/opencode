@@ -176,6 +176,13 @@ export const WireGuard = {
     return current.port
   },
 
+  /** The active tunnel's proxy URL once the provider is targeted, starting the tunnel if needed. */
+  async proxyFor(providerId: string): Promise<string | undefined> {
+    if (!this.targets(providerId)) return undefined
+    const port = await this.ensure()
+    return `http://127.0.0.1:${port}`
+  },
+
   async withTunnel<T>(providerId: string, fn: () => Promise<T>): Promise<T> {
     if (!this.targets(providerId)) return fn()
     const port = await this.ensure()
