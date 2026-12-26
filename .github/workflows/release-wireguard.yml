@@ -76,7 +76,13 @@ jobs:
           OPENCODE_TARGET: ${{ matrix.target }}
           OPENCODE_VERSION: ${{ steps.upstream.outputs.version }}
           OPENCODE_CHANNEL: wireguard
-        run: bun run build
+        run: |
+          for i in 1 2 3 4; do
+            bun run build && break
+            echo "build attempt $i failed (release-download rate limit?); retrying in 30s"
+            sleep 30
+          done
+          test -f "dist/cli-${{ matrix.target }}/bin/opencode" || test -f "dist/cli-${{ matrix.target }}/bin/opencode.exe"
       - name: Zip artifact
         run: |
           cd packages/cli/dist
