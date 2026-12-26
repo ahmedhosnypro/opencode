@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Release tag (e.g. v2.6.7-wireguard.1)"
+        description: "Release version (e.g. 2.6.7-wireguard.3; tag gets a v prefix)"
         required: true
-        default: "v2.6.7-wireguard.1"
+        default: "2.6.7-wireguard.3"
 
 permissions:
   contents: write
@@ -66,6 +66,8 @@ jobs:
           BUN_COMPILE_RELEASE: bun-v1.4.4
           OPENCODE_WEB_DIR: ${{ runner.temp }}/web
           OPENCODE_TARGET: ${{ matrix.target }}
+          OPENCODE_VERSION: ${{ inputs.version }}
+          OPENCODE_CHANNEL: wireguard
         run: bun run build
       - name: Zip artifact
         run: |
@@ -89,10 +91,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ inputs.version }}" dist/*.zip \
+          gh release create "v${{ inputs.version }}" dist/*.zip \
             --repo "${{ github.repository }}" \
             --target "${{ github.sha }}" \
-            --title "opencode ${{ inputs.version }} (wireguard free-gateway routing)" \
+            --title "opencode v${{ inputs.version }} (wireguard free-gateway routing)" \
             --notes "opencode 2.6.7 with WireGuard free-gateway routing.
 
           - \`opencode wireguard generate --from <proton.conf>\` writes one wg-quick config per bundled free server (109 servers)
